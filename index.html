@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tienda virtual de Minimarket Córdoba con carrito, WhatsApp, pagos e historial.">
+  <title>Minimarket Córdoba</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-shell">
+      <a href="#inicio" class="brand" aria-label="Minimarket Córdoba inicio">
+        <span class="brand-mark">MC</span>
+        <span class="brand-copy">
+          <strong>Minimarket Córdoba</strong>
+          <small>Delivery local</small>
+        </span>
+      </a>
+
+      <label class="search-box" for="searchInput">
+        <span aria-hidden="true">🔎</span>
+        <input id="searchInput" type="search" placeholder="Buscar lácteos, galletas, limpieza..." autocomplete="off">
+      </label>
+
+      <button class="cart-button" id="openCartBtn" type="button" aria-label="Abrir carrito">
+        <span class="cart-icon" aria-hidden="true">🛒</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">Compra rápida en Córdoba</p>
+        <h1>Tu minimarket de confianza, directo a WhatsApp.</h1>
+        <p class="hero-copy">Elegis productos, confirmas el pago y enviamos el pedido listo para coordinar entrega.</p>
+        <div class="hero-actions">
+          <a class="primary-link" href="#productos">Ver productos</a>
+          <a class="secondary-link" href="#historial">Historial</a>
+        </div>
+      </div>
+      <aside class="delivery-panel" aria-label="Resumen de beneficios">
+        <div>
+          <span>⚡</span>
+          <strong>Pedido express</strong>
+          <small>Carrito persistente y mensaje automático</small>
+        </div>
+        <div>
+          <span>💳</span>
+          <strong>Pago simple</strong>
+          <small>Efectivo o transferencia con Mercado Pago</small>
+        </div>
+      </aside>
+    </section>
+
+    <section class="offers-section" aria-labelledby="offersTitle">
+      <div class="section-title">
+        <p>Promos destacadas</p>
+        <h2 id="offersTitle">Ofertas para hoy</h2>
+      </div>
+      <div class="offers-grid" id="offersGrid"></div>
+    </section>
+
+    <section class="shop-layout" id="productos">
+      <aside class="categories-panel" aria-label="Categorias">
+        <div class="panel-title">
+          <span>🧭</span>
+          <strong>Categorias</strong>
+        </div>
+        <div class="category-list" id="categoryList"></div>
+      </aside>
+
+      <section class="products-area" aria-labelledby="productsTitle">
+        <div class="products-head">
+          <div class="section-title">
+            <p id="resultsLabel">Catalogo completo</p>
+            <h2 id="productsTitle">Productos</h2>
+          </div>
+          <button class="ghost-button" id="clearSearchBtn" type="button">Limpiar busqueda</button>
+        </div>
+        <div class="products-grid" id="productsGrid"></div>
+        <div class="empty-state hidden" id="emptyState">
+          <span>🔍</span>
+          <h3>No encontramos productos</h3>
+          <p>Proba con otra palabra o cambia de categoria.</p>
+        </div>
+      </section>
+    </section>
+
+    <section class="history-section" id="historial" aria-labelledby="historyTitle">
+      <div class="section-title">
+        <p>Compras guardadas</p>
+        <h2 id="historyTitle">Historial</h2>
+      </div>
+      <div class="history-list" id="historyList"></div>
+    </section>
+  </main>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="cart-backdrop" id="cartBackdrop"></div>
+    <section class="cart-panel" aria-labelledby="cartTitle" role="dialog" aria-modal="true">
+      <div class="cart-header">
+        <div>
+          <p>Tu pedido</p>
+          <h2 id="cartTitle">Carrito</h2>
+        </div>
+        <button class="icon-button" id="closeCartBtn" type="button" aria-label="Cerrar carrito">✕</button>
+      </div>
+
+      <div class="cart-items" id="cartItems"></div>
+
+      <div class="payment-box">
+        <strong>Metodo de pago</strong>
+        <label>
+          <input type="radio" name="payment" value="Efectivo" checked>
+          <span>Efectivo</span>
+        </label>
+        <label>
+          <input type="radio" name="payment" value="Transferencia">
+          <span>Transferencia</span>
+        </label>
+        <button class="mercado-pago hidden" id="mercadoPagoBtn" type="button">Pagar con Mercado Pago</button>
+      </div>
+
+      <div class="cart-summary">
+        <div>
+          <span>Subtotal</span>
+          <strong id="subtotalAmount">$0</strong>
+        </div>
+        <div class="total-row">
+          <span>Total</span>
+          <strong id="totalAmount">$0</strong>
+        </div>
+      </div>
+
+      <button class="checkout-button" id="checkoutBtn" type="button">Enviar pedido por WhatsApp</button>
+    </section>
+  </aside>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
